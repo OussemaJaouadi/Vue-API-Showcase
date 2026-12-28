@@ -6,29 +6,45 @@
   <link rel="icon" type="image/png" href="/favicon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Public+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="author" content="Oussema Jaouadi" />
   <meta name="description"
-    content="Self-hosted API workbench built with Nuxt 4 and Go. Manage workspaces, collections, environments, and execute proxied HTTP and WebSocket requests." />
+    content="Self-hosted API workbench built with Nuxt 4 and Go. Proxied HTTP/WebSocket execution, declarative assertions and response captures, collection runs, and workspace RBAC." />
   <meta name="keywords"
-    content="API client, self-hosted, Nuxt, Go, Vue, HTTP client, WebSocket relay, developer tools" />
+    content="API client, self-hosted, Nuxt, Go, Vue, HTTP client, WebSocket relay, collection runner, declarative assertions, developer tools" />
 
   <!-- Open Graph / Facebook -->
   <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://oussemajaouadi.site" />
+  <meta property="og:url" content="https://github.com/OussemaJaouadi/Vue-API" />
   <meta property="og:title" content="Vue API Workbench — Self-hosted API workbench" />
   <meta property="og:description"
-    content="Self-hosted API workbench built with Nuxt 4 and Go. Manage workspaces, collections, environments, and execute proxied HTTP and WebSocket requests." />
+    content="Self-hosted API workbench built with Nuxt 4 and Go. Proxied HTTP/WebSocket execution, declarative assertions and response captures, collection runs, and workspace RBAC." />
+  <meta property="og:image" content="/og-preview.png" />
 
   <!-- Twitter -->
-  <meta property="twitter:card" content="summary_large_image" />
-  <meta property="twitter:url" content="https://oussemajaouadi.site" />
-  <meta property="twitter:description"
-    content="Self-hosted API workbench built with Nuxt 4 and Go. Manage workspaces, collections, environments, and execute proxied HTTP and WebSocket requests." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:url" content="https://github.com/OussemaJaouadi/Vue-API" />
+  <meta name="twitter:title" content="Vue API Workbench — Self-hosted API workbench" />
+  <meta name="twitter:description"
+    content="Self-hosted API workbench built with Nuxt 4 and Go. Proxied HTTP/WebSocket execution, declarative assertions and response captures, collection runs, and workspace RBAC." />
+  <meta name="twitter:image" content="/og-preview.png" />
 
   <title>Vue API Workbench — Self-hosted API workbench</title>
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('theme');
+        var prefersLight = window.matchMedia('(prefers-color-scheme: light)').matches;
+        if (saved === 'dark' || (!saved && !prefersLight)) {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
 </head>
 
 <body>

@@ -1,157 +1,116 @@
 <script setup lang="ts">
+import { PhArrowDown, PhArrowRight } from '@phosphor-icons/vue'
+import SectionShell from './SectionShell.vue'
 import {
-  PhBroadcast,
-  PhDatabase,
-  PhGlobe,
-  PhShieldCheck,
-  PhTerminalWindow,
-  PhWebhooksLogo
-} from '@phosphor-icons/vue'
-import FallingPattern from './ui/FallingPattern.vue'
-import { getSectionRain } from '../lib/sectionRain'
-
-const rain = getSectionRain('high')
-
-const flowNodes = [
-  {
-    zone: 'Client',
-    title: 'Browser UI',
-    detail: 'Vue / Nuxt',
-    icon: PhGlobe,
-    accent: 'oklch(0.55 0.16 250)'
-  },
-  {
-    zone: 'Runtime',
-    title: 'Nitro',
-    detail: 'Frontend boundary',
-    icon: PhTerminalWindow,
-    accent: 'oklch(0.58 0.16 305)'
-  },
-  {
-    zone: 'Backend',
-    title: 'Go Backend Proxy',
-    detail: 'Auth · HTTP exec · WS relay',
-    icon: PhShieldCheck,
-    accent: 'oklch(0.508 0.118 165.612)',
-    primary: true
-  }
-]
-
-const downstreamNodes = [
-  {
-    title: 'SQLite',
-    detail: 'History + workspace data',
-    icon: PhDatabase,
-    accent: 'oklch(0.62 0.15 55)'
-  },
-  {
-    title: 'SSE Broker',
-    detail: 'Realtime events',
-    icon: PhBroadcast,
-    accent: 'oklch(0.5 0.13 185)'
-  },
-  {
-    title: 'Target APIs',
-    detail: 'HTTP / WebSocket',
-    icon: PhWebhooksLogo,
-    accent: 'oklch(0.58 0.16 305)'
-  }
-]
+  ARCHITECTURE_DOWNSTREAM_NODES,
+  ARCHITECTURE_FLOW_NODES
+} from '../constants/architecture'
+import { ICON_REGISTRY } from '../ui/iconRegistry'
 </script>
 
 <template>
-  <section id="architecture" class="section-shell-continuity relative py-12 md:py-16 border-b border-border bg-background overflow-hidden animate-section scroll-mt-24" style="--section-fade-color: var(--background)">
-    <FallingPattern
-      :class="rain.className"
-      :color="rain.color"
-      background-color="transparent"
-      :duration="rain.duration"
-      :blur-intensity="rain.blurIntensity"
-      :density="rain.density"
-      :opacity="rain.opacity"
-    />
-    <div class="container max-w-6xl px-4 mx-auto relative z-10">
-      <div class="grid lg:grid-cols-[0.72fr_1.28fr] gap-8 lg:gap-10 items-start">
-        <div>
-          <div class="section-kicker mb-3">Architecture</div>
-          <h2 class="text-3xl md:text-4xl font-bold tracking-tight text-foreground mb-4">
-            The browser never connects directly to target APIs.
-          </h2>
-          <p class="text-muted-foreground text-base md:text-lg leading-relaxed">
-            All traffic flows through a Go backend proxy. An SSE broker with single-use tickets pushes realtime events to the frontend.
-          </p>
+  <SectionShell id="architecture" tone="muted">
+    <div class="grid lg:grid-cols-[0.72fr_1.28fr] gap-8 lg:gap-10 items-start">
+      <div>
+        <div class="section-kicker mb-3">Architecture</div>
+        <h2 class="text-3xl md:text-4xl font-bold tracking-tight text-foreground mb-4">
+          The browser never connects directly to target APIs.
+        </h2>
+        <p class="text-muted-foreground text-base leading-relaxed mb-5">
+          Every HTTP and WebSocket request passes through the Go proxy — where AES-256-GCM secrets are interpolated server-side, post-DNS <code class="font-mono text-sm text-foreground">netguard</code> blocks private/metadata egress, and embedded Goose migrations keep SQLite in sync.
+        </p>
+        <div class="border border-border bg-card px-3.5 py-3 text-xs text-muted-foreground leading-relaxed">
+          <span class="font-mono font-bold text-primary">DAG Guardrails:</span>
+          Automated Vitest &amp; Go module-boundary fitness tests enforce strict acyclic layers across frontend and backend.
+        </div>
+      </div>
+
+      <div class="surface-tactile p-4 md:p-5">
+        <div class="flex items-center justify-between gap-3 mb-5">
+          <div>
+            <div class="text-[11px] font-mono font-bold uppercase tracking-[0.1em] text-muted-foreground mb-1">Request path</div>
+            <div class="font-heading font-bold text-foreground">Controlled network boundary</div>
+          </div>
+          <div class="hidden sm:block h-px flex-1 bg-border"></div>
+          <span class="px-2 py-0.5 border border-primary/40 bg-primary/10 text-[11px] font-mono font-bold text-primary">
+            Proxy first
+          </span>
         </div>
 
-        <div class="surface-tactile p-4 md:p-5 overflow-hidden">
-          <div class="flex items-center justify-between gap-3 mb-5">
-            <div>
-              <div class="text-xs font-black uppercase tracking-[0.1em] text-muted-foreground mb-1">Request path</div>
-              <div class="font-heading font-bold text-foreground">Controlled network boundary</div>
-            </div>
-            <div class="hidden sm:block h-px flex-1 bg-border"></div>
-            <div class="text-xs font-bold text-primary">Proxy first</div>
-          </div>
-
-          <div class="grid md:grid-cols-3 gap-3">
+        <!-- Primary horizontal flow with explicit directional arrows -->
+        <div class="grid md:grid-cols-[1fr_auto_1fr_auto_1fr] gap-2.5 items-stretch">
+          <template v-for="(node, index) in ARCHITECTURE_FLOW_NODES" :key="node.title">
             <div
-              v-for="(node, index) in flowNodes"
-              :key="node.title"
-              class="relative border bg-card p-4 min-h-[145px]"
-              :class="node.primary ? 'border-primary/45' : 'border-border'"
-              :style="{
-                boxShadow: `3px 3px 0 0 color-mix(in oklch, ${node.accent} 14%, transparent)`,
-                backgroundColor: node.primary ? `color-mix(in oklch, ${node.accent} 6%, var(--card))` : 'var(--card)'
-              }"
+              class="border p-4 flex flex-col justify-between"
+              :class="node.primary
+                ? 'border-primary/50 bg-primary/[0.06]'
+                : 'border-border bg-background'"
             >
-              <div class="flex items-start justify-between gap-3 mb-5">
+              <div class="flex items-start justify-between gap-2 mb-4">
                 <div
-                  class="size-10 border inline-flex items-center justify-center"
-                  :style="{
-                    color: node.accent,
-                    borderColor: `color-mix(in oklch, ${node.accent} 32%, transparent)`,
-                    backgroundColor: `color-mix(in oklch, ${node.accent} 8%, transparent)`
-                  }"
+                  class="size-9 border inline-flex items-center justify-center"
+                  :class="node.primary
+                    ? 'border-primary/45 bg-primary/12 text-primary'
+                    : 'border-border bg-card text-foreground'"
                 >
-                  <component :is="node.icon" :size="21" weight="bold" />
+                  <component :is="ICON_REGISTRY[node.icon]" :size="19" weight="bold" />
                 </div>
-                <span class="text-[10px] font-black uppercase tracking-[0.1em] text-muted-foreground">{{ node.zone }}</span>
+                <span class="text-[10px] font-mono font-bold uppercase tracking-[0.1em] text-muted-foreground">
+                  {{ node.zone }}
+                </span>
               </div>
-              <h3 class="font-heading font-bold text-foreground mb-1">{{ node.title }}</h3>
-              <p class="text-xs text-muted-foreground leading-relaxed">{{ node.detail }}</p>
-              <div
-                v-if="index < flowNodes.length - 1"
-                class="hidden md:block absolute top-1/2 -right-3 w-6 h-px bg-border z-10"
-                aria-hidden="true"
-              ></div>
-            </div>
-          </div>
-
-          <div class="flex justify-center py-4" aria-hidden="true">
-            <div class="h-8 w-px bg-primary/35"></div>
-          </div>
-
-          <div class="border border-dashed border-primary/25 bg-primary/[0.025] p-3 md:p-4">
-            <div class="flex items-center justify-between gap-3 mb-3">
-              <span class="text-xs font-black uppercase tracking-[0.1em] text-primary">Backend fan-out</span>
-              <span class="text-xs text-muted-foreground">Persist · stream · relay</span>
-            </div>
-            <div class="grid sm:grid-cols-3 gap-3">
-              <div
-                v-for="node in downstreamNodes"
-                :key="node.title"
-                class="border border-border bg-card p-3"
-                :style="{ boxShadow: `2px 2px 0 0 color-mix(in oklch, ${node.accent} 14%, transparent)` }"
-              >
-                <div class="flex items-center gap-2 mb-2">
-                  <component :is="node.icon" :size="18" weight="bold" :style="{ color: node.accent }" />
-                  <div class="font-heading font-bold text-sm text-foreground">{{ node.title }}</div>
-                </div>
-                <p class="text-[11px] leading-relaxed text-muted-foreground">{{ node.detail }}</p>
+              <div>
+                <h3 class="font-heading font-bold text-sm text-foreground mb-1">{{ node.title }}</h3>
+                <p class="text-xs text-muted-foreground leading-relaxed">{{ node.detail }}</p>
               </div>
+            </div>
+
+            <div
+              v-if="index < ARCHITECTURE_FLOW_NODES.length - 1"
+              class="flex items-center justify-center text-muted-foreground py-0.5 md:py-0"
+              aria-hidden="true"
+            >
+              <PhArrowRight :size="16" weight="bold" class="hidden md:block text-primary" />
+              <PhArrowDown :size="16" weight="bold" class="md:hidden text-primary" />
+            </div>
+          </template>
+        </div>
+
+        <!-- Directional stem explicitly anchored under Go Backend Proxy (column 3) -->
+        <div class="grid md:grid-cols-[1fr_auto_1fr_auto_1fr] gap-2.5" aria-hidden="true">
+          <div class="hidden md:block"></div>
+          <div class="hidden md:block"></div>
+          <div class="hidden md:block"></div>
+          <div class="hidden md:block"></div>
+          <div class="flex flex-col items-center py-2 text-primary">
+            <div class="h-4 w-0.5 bg-primary/55"></div>
+            <PhArrowDown :size="14" weight="bold" class="-mt-1" />
+          </div>
+        </div>
+
+        <!-- Backend fan-out box -->
+        <div class="border border-dashed border-primary/40 bg-background p-3.5 md:p-4">
+          <div class="flex items-center justify-between gap-3 mb-3">
+            <span class="text-[11px] font-mono font-bold uppercase tracking-[0.1em] text-primary">
+              Go Proxy fan-out
+            </span>
+            <span class="text-[11px] font-mono text-muted-foreground">Migrate · encrypt · guard</span>
+          </div>
+          <div class="grid sm:grid-cols-3 gap-3">
+            <div
+              v-for="node in ARCHITECTURE_DOWNSTREAM_NODES"
+              :key="node.title"
+              class="border border-border bg-card p-3"
+            >
+              <div class="flex items-center gap-2 mb-1.5">
+                <component :is="ICON_REGISTRY[node.icon]" :size="17" weight="bold" class="text-primary shrink-0" />
+                <div class="font-heading font-bold text-sm text-foreground">{{ node.title }}</div>
+              </div>
+              <p class="text-[11px] leading-relaxed text-muted-foreground">{{ node.detail }}</p>
             </div>
           </div>
         </div>
       </div>
     </div>
-  </section>
+  </SectionShell>
 </template>

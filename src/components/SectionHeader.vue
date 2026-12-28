@@ -1,10 +1,7 @@
 <script setup lang="ts">
-defineProps<{
-  kicker: string
-  title: string
-  body?: string
-  mode?: 'split' | 'stack'
-}>()
+import type { SectionHeaderProps } from '../types/layout'
+
+defineProps<SectionHeaderProps>()
 </script>
 
 <template>

@@ -33,28 +33,31 @@ The actual product lives in the main repo. This site exists to present it cleanl
 
 ## Page Sections
 
-- **Hero** — product identity, short pitch, and GitHub entry point
-- **Architecture** — browser → Nitro → Go proxy → SQLite/SSE/target APIs
-- **Features** — build requests, execute safely, organize teams
-- **Preview** — real screenshots with modal inspection
-- **Built with** — frontend, backend, persistence, auth, realtime, and runtime layers
-- **Get Started** — clone, env files, secrets, migrations, and dev servers
+- **Hero** — product identity, pitch, GitHub CTA, and live theme-synced Request Workbench preview
+- **Architecture** — Browser UI → Nitro BFF → Go Backend Proxy → SQLite + Goose / SSE Broker / Target APIs
+- **Features** — build requests, test & execute safely, organize teams
+- **Preview** — 8 deep-dive feature captures with accessible keyboard lightbox inspection
+- **Built with** — Nuxt 4, Pinia, Zod 4, CodeMirror 6, Go 1.25, SQLite + Goose, security, and fitness tests
+- **Get Started** — clone, install, env files, encryption/auth secrets, and dev servers (auto-migrated)
 
 ---
 
 ## Screenshots
 
-Screenshots live in [`src/assets/screenshots`](src/assets/screenshots):
+Optimized high-DPI WebP captures live in [`src/assets/screenshots`](src/assets/screenshots):
 
 | Screen | File |
 |--------|------|
-| Workbench editor | `workbench-editor.png` |
-| Collections browser | `collections-browser.png` |
-| Environment drawer | `environment-drawer.png` |
-| Access policy | `access-policy.png` |
-| Workspace control | `workspace-management.png` |
-| Settings layout | `settings-layout.png` |
-| Settings appearance | `settings-appearance.png` |
+| Request Workbench (Dark) | `workbench-dark.webp` |
+| Request Workbench (Light) | `workbench-light.webp` |
+| Declarative Rules & Assertions | `rules-assertions.webp` |
+| Collection Runner | `collection-runner.webp` |
+| Command Palette | `command-palette.webp` |
+| Collections & Policies | `collections-browser.webp` |
+| Environments & Secrets | `environments-secrets.webp` |
+| Access Policy & Grant Matrix | `access-policy.webp` |
+| Workspace Management | `workspaces.webp` |
+| Appearance & Workbench Preferences | `settings.webp` |
 
 ---
 
@@ -66,7 +69,8 @@ bun run dev
 ```
 
 ```bash
-bun run build
+bun test          # Architecture boundary fitness tests + pure util unit tests
+bun run build     # vue-tsc -b && vite build
 bun run preview
 ```
 
